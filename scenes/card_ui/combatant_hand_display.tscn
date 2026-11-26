@@ -7,14 +7,12 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8af7l"]
 shader = ExtResource("2_8af7l")
 shader_parameter/pointy_top = true
-shader_parameter/stretch_to_square = false
+shader_parameter/stretch_to_square = true
 
-[node name="hand_display_icon" type="Control" unique_id=287759262 node_paths=PackedStringArray("sprite")]
-custom_maximum_size = Vector2(96, 82)
+[node name="hand_display_icon" type="Control" unique_id=846990253 node_paths=PackedStringArray("sprite")]
+y_sort_enabled = true
 layout_mode = 3
 anchors_preset = 0
-offset_right = 96.0
-offset_bottom = 82.0
 script = ExtResource("1_0m16k")
 sprite = NodePath("Visuals/Punching")
 
@@ -24,10 +22,8 @@ anchors_preset = 0
 [node name="Punching" type="TextureRect" parent="Visuals" unique_id=1557896040]
 texture_filter = 2
 material = SubResource("ShaderMaterial_8af7l")
-custom_maximum_size = Vector2(120, 82)
 layout_mode = 0
-offset_right = 120.0
-offset_bottom = 82.0
-scale = Vector2(0.8, 1)
+offset_right = 80.0
+offset_bottom = 80.0
 texture = ExtResource("2_582m2")
 expand_mode = 1

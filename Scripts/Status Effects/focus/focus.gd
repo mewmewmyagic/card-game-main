@@ -1,29 +1,23 @@
 extends StatusEffect
 class_name FocusStatusEffect
 
-func init(_target: Combatant, _manager: StatusEffectHandler) -> void:
-	target = _target
-	manager = _manager
-	self.stack_changed.connect(queue_status_action)
-	target.card_played.connect(_reduce_count)
+func on_effect_applied() -> void:
+	self.stack_changed.connect(update_modifier)
+	parent.card_played.connect(_decide)
 	
 func on_effect_removed() -> void:
-	var modifier := target.modifier_manager.get_modifier(Modifier.Type.dmg_dealt) as Modifier
-	modifier.remove_value("focus")
-	self.stack_changed.disconnect(queue_status_action)
-	target.card_played.disconnect(_reduce_count)
+	parent.modifier_manager.remove(self.id)
+	
+	self.stack_changed.disconnect(update_modifier)
+	parent.card_played.disconnect(_decide)
+	self.remove_requested.emit()
+	
+func _decide(c: Card) -> void:
+	if (c.card_type == Card.CardType.ATTACK):
+		self.queue_status_action()
+
+func update_modifier() -> void:
+	parent.modifier_manager.add(DamageModifier.new(self.id, ModifierBase.Type.dmg_dealt, ModifierBase.Operation.PERCENT, stack/10.0, DamageType.Type.PHYSICAL))
 
 func proc_status_effect() -> void:
-	var modifier := target.modifier_manager.get_modifier(Modifier.Type.dmg_dealt) as Modifier
-	var value := modifier.get_value("focus")
-	if not value:
-		value = ModifierValue.create_new_modifier("focus", ModifierValue.ModifierType.FLAT)
-
-	value.flat_value = stack
-	modifier.add_new_value(value)
-
-func _reduce_count(card: Card) -> void:
-	if (card.target_type == card.TargetType.ENEMY or card.target_type == card.TargetType.ALL_ENEMY):
-		add_count(-1)
-	if count <= 0:
-		manager.remove_status(id)
+	add_count(-1)

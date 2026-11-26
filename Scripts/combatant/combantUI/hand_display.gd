@@ -4,7 +4,6 @@ class_name HandDisplay
 @export var parent: Combatant
 @export var card_ui_scene: PackedScene
 
-#temporary
 func spawn_icon(card: Card) -> void:
 	var icon := card_ui_scene.instantiate() as HandDisplayIcon
 	icon.card = card

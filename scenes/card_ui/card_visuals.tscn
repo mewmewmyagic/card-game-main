@@ -6,16 +6,18 @@
 [ext_resource type="Texture2D" uid="uid://6dt1qrclkhjk" path="res://Textures/CardArts/CardFrame.png" id="3_0jmf6"]
 [ext_resource type="FontFile" uid="uid://c6ccqp6l47401" path="res://Textures/justsomeblackcoffee/alagard.ttf" id="4_iw0cy"]
 
-[node name="Control" type="Control" unique_id=845127667 node_paths=PackedStringArray("stam_label", "rc_label", "name_label", "card_art")]
+[node name="Control" type="Control" unique_id=845127667 node_paths=PackedStringArray("stam_label", "rc_label", "name_label", "card_art", "description_label")]
+custom_minimum_size = Vector2(125, 0)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 110.0
-offset_bottom = 154.0
+offset_right = 125.0
+offset_bottom = 175.0
 script = ExtResource("2_0jmf6")
 stam_label = NodePath("Background/Frame/Stam")
 rc_label = NodePath("Background/Frame/Rc")
 name_label = NodePath("Background/Frame/Name")
 card_art = NodePath("Background/CardArt")
+description_label = NodePath("Background/RichTextLabel")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1072053899]
 texture_filter = 2
@@ -39,6 +41,18 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_54c10")
 expand_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Background" unique_id=631739224]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 85.0
+offset_right = 95.0
+offset_bottom = 141.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_iw0cy")
+theme_override_font_sizes/normal_font_size = 10
+text = "poop"
+fit_content = true
 
 [node name="Frame" type="TextureRect" parent="Background" unique_id=1691478916]
 texture_filter = 2

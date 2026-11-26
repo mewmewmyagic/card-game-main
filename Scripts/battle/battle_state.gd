@@ -1,9 +1,8 @@
 class_name BattleState
 extends Node
 
-const ALLY_START_X = -150.0
-const ENEMY_START_X = 150.0
-const TEAM_SPACING = 75.0
+const CENTER_DISTANCE = 100.0
+const TEAM_SPACING = 40
 const START_Y = 25.0
 
 var allies: Array[Combatant] = []
@@ -37,10 +36,16 @@ func _spawn_ally_team(team_data: Array[CombatantData]) -> Array[Combatant]:
 		c.setup(team_data[i])
 		add_child(c)
 
-		c.position = Vector2(
-			ALLY_START_X - i * TEAM_SPACING,
-			START_Y
-		)
+		if i % 2 == 0:
+			c.position = Vector2(
+				-CENTER_DISTANCE - i * TEAM_SPACING,
+				START_Y
+			)
+		else:
+			c.position = Vector2(
+				-CENTER_DISTANCE - i * TEAM_SPACING,
+				START_Y + TEAM_SPACING
+			)
 		c.sprite_2d.scale.x *= -1
 		team.append(c)
 
@@ -55,11 +60,16 @@ func _spawn_enemy_team(team_data: Array[CombatantData]) -> Array[Combatant]:
 		c.setup(team_data[i])
 		add_child(c)
 
-		c.position = Vector2(
-			ENEMY_START_X + i * TEAM_SPACING,
-			START_Y
-		)
-
+		if i % 2 == 0:
+			c.position = Vector2(
+				CENTER_DISTANCE + i * TEAM_SPACING,
+				START_Y
+			)
+		else:
+			c.position = Vector2(
+				CENTER_DISTANCE + i * TEAM_SPACING,
+				START_Y + TEAM_SPACING
+			)
 		team.append(c)
 
 	return team

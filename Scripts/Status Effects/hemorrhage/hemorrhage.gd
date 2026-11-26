@@ -5,6 +5,8 @@ func on_effect_applied() -> void:
 	self.stack_changed.connect(update_modifier)
 	
 func on_effect_removed() -> void:
+	parent.modifier_manager.remove(self.id)
+	
 	self.stack_changed.disconnect(update_modifier)
 	self.remove_requested.emit()
 

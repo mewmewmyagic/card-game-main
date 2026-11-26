@@ -9,5 +9,6 @@ class_name HandDisplayIcon
 
 func _ready() -> void:
 	sprite.texture = card.card_art
-	size = sprite.texture.get_size() * sprite.scale
+	size = sprite.get_size() * sprite.scale
+	print(size)
 	custom_minimum_size = size

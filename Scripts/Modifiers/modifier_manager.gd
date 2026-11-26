@@ -12,7 +12,7 @@ func remove(id: String) -> void:
 		if modifiers[i].id == id:
 			modifiers.remove_at(i)
 
-func apply(type: ModifierBase.Type, base: float, ctx = null) -> float:
+func apply_modifiers(type: ModifierBase.Type, base: float, ctx = null) -> float:
 	var flat := 0.0
 	var percent := 0.0
 	for m in modifiers:

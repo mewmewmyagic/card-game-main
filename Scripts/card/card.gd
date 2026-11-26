@@ -23,8 +23,9 @@ enum AfterPlayType {
 
 
 @export_group("Card Information")
-@export var card_name: String = ""
+@export var card_name: String = "no name"
 @export var card_art: Texture2D = preload("res://icon.svg")
+@export_multiline var card_description_template: String = "no desc"
 
 @export_group("Combat Properties")
 @export var card_type: CardType = CardType.ATTACK
@@ -45,3 +46,18 @@ func _to_string() -> String:
 		stamina_cost,
 		recovery_cost
 	]
+	
+func get_description() -> String:
+	var values: Dictionary = {}
+	
+	for effect in effects:
+		values.merge(effect.get_description_values(), true)
+		
+	var result: String= card_description_template
+	
+	for name in values:
+		var placeholder = "{%s}" % name
+		
+		result = result.replace(placeholder, str(values[name]))
+		
+	return result

@@ -8,7 +8,7 @@ signal instance_removed
 signal remove_requested
 
 @export_group("Stuff")
-@export var id: String = "No name"
+@export var id: StringName = "No name"
 @export var icon: Texture2D = preload("res://Textures/Debug/error.webp")
 @export_multiline var description: String = "No description"
 @export var max_stack: int = 1

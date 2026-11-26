@@ -20,6 +20,7 @@ metadata/_custom_type_script = "uid://plnoqdvhwky0"
 script = ExtResource("4_p3yof")
 card_name = "Punching"
 card_art = ExtResource("1_2cuio")
+card_description_template = "deal {damage} damage and inflicts {cd} cooldown"
 stamina_cost = 1
 recovery_cost = 3
 effects = Array[ExtResource("2_2cuio")]([SubResource("Resource_cal7s"), SubResource("Resource_kccqd")])

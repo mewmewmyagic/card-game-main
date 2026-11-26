@@ -32,7 +32,7 @@ func apply_status(status: StatusEffect, stack: int = 0, count: int = 0) -> void:
 		existing.add_count(count)
 		existing.add_stack(stack)
 
-func remove_status(id: String) -> void:
+func remove_status(id: StringName) -> void:
 	if not status_effects.has(id):
 		return
 	var s: StatusEffect = status_effects[id]
@@ -41,4 +41,8 @@ func remove_status(id: String) -> void:
 	s.instance_removed.emit()
 	
 func remove_all_statuses() -> void:
-	status_effects.clear()
+	for id in status_effects:
+		var s: StatusEffect = status_effects[id]
+		status_effects.erase(id)
+		s.on_effect_removed()
+		s.instance_removed.emit()

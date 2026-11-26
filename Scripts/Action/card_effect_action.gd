@@ -11,4 +11,7 @@ static func create(p_effect: CardEffect, p_context: CardEffectContext) -> CardEf
 	return action
 
 func execute() -> void:
+	if effect == null:
+		push_warning("effect is null")
+		return
 	effect.execute(context)

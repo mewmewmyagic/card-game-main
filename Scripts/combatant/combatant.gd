@@ -8,6 +8,7 @@ signal anim_done
 var stats: CombatantStats
 var combatant_name: String
 var ai_behaviour: CombatantAIBase
+var scene_location: Vector2
 
 @export var status_manager: StatusEffectHandler
 @export var modifier_manager: ModifierManager
@@ -44,12 +45,13 @@ func setup(data: CombatantData) -> void:
 func _ready() -> void:
 	sprite_2d.bind(appearance)
 	
-	stats = stats.create_instance()
-	stats.stats_changed.connect(check_if_dead)
-	
-	card_piles_handler.setup(stats.starting_pile, stats.max_hand_size, stats.OPENING_HAND_SIZE)
-	
-	bind()
+	if stats != null:
+		stats = stats.create_instance()
+		stats.stats_changed.connect(check_if_dead)
+		
+		card_piles_handler.setup(stats.starting_pile, stats.max_hand_size, stats.OPENING_HAND_SIZE)
+		
+		bind()
 
 func reset_combatant() -> void:
 	self.stats.reset_stamina()

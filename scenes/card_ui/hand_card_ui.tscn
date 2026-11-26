@@ -17,13 +17,13 @@ size = Vector2(110, 154)
 
 [node name="HandCardUI" type="Control" unique_id=1788474916 node_paths=PackedStringArray("visuals")]
 z_as_relative = false
-custom_minimum_size = Vector2(110, 154)
-custom_maximum_size = Vector2(110, 154)
+custom_minimum_size = Vector2(125, 175)
+custom_maximum_size = Vector2(125, 175)
 layout_mode = 3
 anchor_right = 0.08680555
 anchor_bottom = 0.21604939
-offset_right = 54.444447
-offset_bottom = 76.22222
+offset_right = 69.44444
+offset_bottom = 97.22222
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_xm8em")
